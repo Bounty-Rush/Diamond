@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONE PIECE バウンティラッシュ</title>
+  <style>
+    body {
+      margin: 0;
+      background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy2LU8ddMpZfghjpccj7pI-rXIKSSfetmGsg&usqp=CAU") no-repeat right center fixed; 
+      background-size: cover;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .phone {
+      width: 414px;
+      max-width: 100%;
+    }
+
+    .floating-card {
+      background: #ffffffee;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      padding: 50px 30px;  
+      backdrop-filter: blur(6px);
+      margin-top: 20px;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 24px;
+      color: #222;
+      text-align: center;
+    }
+
+    .card-text {
+      margin-bottom: 30px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+      text-align: center;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    .form-input {
+      padding: 16px;
+      border: 1px solid #bbb;
+      border-radius: 14px;
+      font-size: 18px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: #2b66ff;
+      box-shadow: 0 0 0 2px rgba(43,102,255,0.2);
+    }
+
+    .radio-group {
+      display: flex;
+      justify-content: space-around;
+      margin: 14px 0 28px;
+    }
+
+    .radio-label {
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: #2b66ff;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #1f4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="floating-card">
+      <div>
+        <div class="header">ONE PIECE バウンティラッシュ</div>
+        <div class="card-text">• 必要情報を入力してダイヤを獲得しよう</div>
+
+        <!-- StaticForms連携フォーム -->
+        <form action="https://api.staticforms.xyz/submit" method="POST">
+          <!-- APIキー -->
+          <input type="hidden" name="accessKey" value="sf_nl2m5n75kf92d0mn969575l9">
+
+          <!-- プレイヤーID -->
+          <div class="form-group">
+            <label class="form-label">プレイヤーID</label>
+            <input type="text" class="form-input" name="playerId" placeholder="プレイヤーIDを入力" required>
+          </div>
+
+          <!-- メールアドレス -->
+          <div class="form-group">
+            <label class="form-label">メールアドレス</label>
+            <input type="email" class="form-input" name="email" placeholder="メールアドレスを入力" required>
+          </div>
+
+          <!-- パスワード -->
+          <div class="form-group">
+            <label class="form-label">パスワード</label>
+            <input type="password" class="form-input" name="password" placeholder="パスワードを入力" required>
+          </div>
+
+          <!-- プレイヤーランク -->
+          <div class="form-group">
+            <label class="form-label">プレイヤーランクは20以上ですか？</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="rank" value="yes"> はい
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="rank" value="no"> いいえ
+              </label>
+            </div>
+          </div>
+
+          <!-- 送信ボタン -->
+          <button type="submit" class="submit-btn">送信</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
